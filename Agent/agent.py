@@ -117,6 +117,7 @@ class Agent:
 
         # If a stat is storable and the new value is above the set point, give a positive reward for that module. This encourages the agent to collect resources even if it is above the set point
         for i in range(self.n_stats):
+            #latest change: only give the storable reward if the agent is on the resource; otherwise it can just stay above the set point and get a reward for that without doing anything
             if self.storable[i] and h_new[i] > self.set_point and on_resource[i]:
                  rewards[i] = self.storable_reward  # Give a small positive reward for being above the set point for storable stats
                # rewards[i] = abs(rewards[i])   # Give a small positive reward for being above the set point for storable stats
