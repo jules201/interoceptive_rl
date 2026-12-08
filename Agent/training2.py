@@ -21,15 +21,15 @@ MAKE_GIF = True   # rollout.gif is slow; turn off for quick runs
 config = {
     "env":   dict(grid_size=5, n_stats=2, seed=0, episode_length=3000),
     "agent": dict(grid_size=5, n_stats=2, seed=0, lr=0.1, gamma=0.99,
-                  n_bins=20, h_min=-1, h_max=3, n=4, m=2,
+                  n_bins=21, h_min=-12, h_max=12, n=4, m=2, #hmin und max ändern; weiter weg
                   stat_decrease_per_step=np.array([0.02, 0.02]),
                   stat_replenish_per_resource=np.array([0.4, 0.4]),
-                  set_point=1.0,
+                  set_point=0.0,
                   epsilon=0.9,            # overwritten every episode below; has no effect
                   boundary_penalty=0.01,  # unused in agent.py at the moment
-                  storable=[False, True], storable_reward=0.03),
+                  storable=[False, False], storable_reward=0.03),
     "train": dict(n_episodes=3000, eps_start=1.0, eps_end=0.05),
-    "eval":  dict(n_eval_episodes=5, start_stats=[1.0, 1.0]),
+    "eval":  dict(n_eval_episodes=5, start_stats=[0.0, 0.0]),
 }
 
 env = GridWorld(**config["env"])
@@ -222,7 +222,7 @@ for ep in range(n_episodes):
     h_lo, h_hi = np.full(n_stats, np.inf), np.full(n_stats, -np.inf)
 
     for t in range(env.episode_length):
-        a = agent.select_action(loc, agent.stats, training=True)
+        a = agent.select_action(loc, agent.stats, training=False ) #test with trainning = False
         loc_next, on_resource, done = env.step(a)
         h_prev, rewards, dead, dead_per_stat = agent.organism_step(on_resource)
         deltas = agent.update_value_map(location=loc, stats_old=h_prev, stats_new=agent.stats,

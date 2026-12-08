@@ -20,7 +20,7 @@ class Agent:
                  n_stats=2, #number of stats to track 
                  set_point=1.0, #desired level of stat
                  n_actions = 5,
-                 n_bins =20,
+                 n_bins =21,
                  epsilon =0.5,
                  seed = None,
                  h_min = -1,
@@ -70,7 +70,7 @@ class Agent:
         return np.exp(x) / np.sum(np.exp(x))
 
     
-    def select_action(self, location, stats, training= True):
+    def select_action(self, location, stats, training = True):
         """
         argmax (sum of Q(state,action) for internal sat i)
         
