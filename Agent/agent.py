@@ -18,13 +18,15 @@ class Agent:
                  m=2, #exponent for drive function
                  n=4, #exponent for drive function
                  n_stats=2, #number of stats to track 
-                 set_point=1.0, #desired level of stat
+                 set_point=0.0, #desired level of stat
                  n_actions = 5,
-                 n_bins =21,
+                 n_bins =11,
                  epsilon =0.5,
                  seed = None,
                  h_min = -1,
                  h_max = 3,
+                 enc_min = None,
+                 enc_max = None,
                  boundary_penalty = 0.01,
                  storable = [False, False],
                  storable_reward = 0.02 #reward for being above the set point for storable stats
@@ -49,6 +51,8 @@ class Agent:
         self.grid_size, self.n_actions = grid_size, n_actions
         self.h_min = h_min
         self.h_max =   h_max
+        self.enc_min = h_min if enc_min is None else enc_min
+        self.enc_max = h_max if enc_max is None else enc_max
 
         self.rng = np.random.default_rng(seed)
         self.dims = (grid_size, grid_size) + (n_bins,)*n_stats
@@ -81,6 +85,12 @@ class Agent:
         q_total=self.Q[:,state].sum(axis=0) #sum over all stats/subagents
 
         best= np.flatnonzero(q_total ==q_total.max())
+        
+        #the next 3 lines make the agent take action instead of waiting if there are multiple best actions and one of them is waiting (action 4)
+        if len(best) > 1 and 4 in best:
+            best = best[best != 4]
+
+        return int(self.rng.choice(best))
         
         return int(self.rng.choice(best))
 
@@ -115,16 +125,28 @@ class Agent:
 
         rewards = drive_prev - drive_curr
 
-        # If a stat is storable and the new value is above the set point, give a positive reward for that module. This encourages the agent to collect resources even if it is above the set point
         for i in range(self.n_stats):
-            #latest change: only give the storable reward if the agent is on the resource; otherwise it can just stay above the set point and get a reward for that without doing anything
-            if self.storable[i] and h_new[i] > self.set_point and on_resource[i]:
-                 rewards[i] = self.storable_reward  # Give a small positive reward for being above the set point for storable stats
-               # rewards[i] = abs(rewards[i])   # Give a small positive reward for being above the set point for storable stats
-               # if on_resource[i]:  # Only give a bonus if the drive is reduced
-                #    rewards[i] = 0.04  # Give a bonus reward for reducing drive
-               # else: 
-                 #   rewards[i] = 0  
+            if self.storable[i] and h_new[i] > self.set_point and on_resource[i]    :
+                rewards[i] = self.storable_reward  # Give a positive reward for being above the set point for storable stats
+
+        # If a stat is storable and the new value is above the set point, give a positive reward for that module. This encourages the agent to collect resources even if it is above the set point
+        """
+        for i in range(self.n_stats):
+            if on_resource[i]:
+                if self.storable[i] and h_new[i] > self.set_point:
+                    rewards[i] = self.storable_reward
+                else:
+                    rewards[i] = drive_prev[i] - drive_curr[i]
+            else:
+                rewards[i] = 0  
+        """
+                
+                # Give a small positive reward for being above the set point for storable stats
+                # rewards[i] = abs(rewards[i])   # Give a small positive reward for being above the set point for storable stats
+                # if on_resource[i]:  # Only give a bonus if the drive is reduced
+                    #    rewards[i] = 0.04  # Give a bonus reward for reducing drive
+                # else: 
+                    #   rewards[i] = 0  
 
         #additional penalty for dead stats; if a stat is dead, the reward for that stat is reduced by the current drive value; this encourages the agent to avoid dying
         for i in range(self.n_stats):
@@ -179,7 +201,7 @@ class Agent:
    
     def encode(self, loc, h):
         #creates one number for each location; internal state combo; 
-        bins = np.clip(((h - self.h_min) / (self.h_max - self.h_min) * self.n_bins).astype(int),
+        bins = np.clip(((h - self.enc_min) / (self.enc_max - self.enc_min) * self.n_bins).astype(int),
                     0, self.n_bins - 1)
         return int(np.ravel_multi_index((*loc, *bins), self.dims))
 

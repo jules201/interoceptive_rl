@@ -34,14 +34,14 @@ from env import GridWorld
 BASE = {
     "env":   dict(grid_size=5, n_stats=2, seed=0, episode_length=1000),
     "agent": dict(grid_size=5, n_stats=2, seed=0, lr=0.1, gamma=0.99,
-                  n_bins=20, h_min=-10, h_max=13, n=4, m=2,
-                  stat_decrease_per_step=np.array([0.04, 0.04]),
+                  n_bins=31, h_min=-12, h_max=12, enc_min=-3, enc_max=3, n=4, m=2,
+                  stat_decrease_per_step=np.array([0.02, 0.02]),
                   stat_replenish_per_resource=np.array([0.4, 0.4]),
-                  set_point=1.0, epsilon=0.5, boundary_penalty=0.01,
-                  storable=[True, False], storable_reward=0.03),
+                  set_point=0.0, epsilon=0.9, boundary_penalty=0.01,
+                  storable=[False, False], storable_reward=0.03),
     # explore=False reproduces your current train.py (training=False in the training loop).
     # With explore=False, eps_start / eps_end have NO effect, so don't sweep them then.
-    "train": dict(n_episodes=1000, eps_start=1.0, eps_end=0.05, explore=True),
+    "train": dict(n_episodes=1000, eps_start=1.0, eps_end=0.05, explore=False),
     "eval":  dict(n_eval_episodes=20),
 }
 
@@ -264,6 +264,8 @@ def random_search(space, n_samples=30, seeds=(0, 1), base=BASE, n_jobs=None, sea
 if __name__ == "__main__":      # this guard is required for multiprocessing on Windows / macOS
     # --- step 1: look at ONE parameter at a time (uncomment one) ---
     sweep("agent.lr", [0.01, 0.03, 0.1, 0.3])
+
+    sweep("agent.n_bins", [10, 20, 30, 40, 60])   # width 0.6, 0.3, 0.2, 0.15, 0.1
     # sweep("agent.gamma", [0.9, 0.95, 0.99, 0.995])
     # sweep("train.eps_end", [0.0, 0.02, 0.05, 0.1, 0.2])
     # sweep("agent.n_bins", [10, 20, 30, 40])

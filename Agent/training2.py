@@ -19,16 +19,16 @@ SHOW = True       # call plt.show() at the very end (set False for sweeps / head
 MAKE_GIF = True   # rollout.gif is slow; turn off for quick runs
 
 config = {
-    "env":   dict(grid_size=5, n_stats=2, seed=0, episode_length=3000),
+    "env":   dict(grid_size=5, n_stats=2, seed=0, episode_length=3000, spawn="middle"), #episode_length =3000
     "agent": dict(grid_size=5, n_stats=2, seed=0, lr=0.1, gamma=0.99,
-                  n_bins=21, h_min=-12, h_max=12, n=4, m=2, #hmin und max ändern; weiter weg
+                  n_bins=40, h_min=-5, h_max=5, enc_min=-5, enc_max=5, n=4, m=2, #hmin und max ändern; weiter weg
                   stat_decrease_per_step=np.array([0.02, 0.02]),
                   stat_replenish_per_resource=np.array([0.4, 0.4]),
                   set_point=0.0,
                   epsilon=0.9,            # overwritten every episode below; has no effect
                   boundary_penalty=0.01,  # unused in agent.py at the moment
-                  storable=[False, False], storable_reward=0.03),
-    "train": dict(n_episodes=3000, eps_start=1.0, eps_end=0.05),
+                  storable=[False, True], storable_reward=0.05),
+    "train": dict(n_episodes=3000, eps_start=0.3, eps_end=0.05),# n =episodes = 3000, eps_start=1.0, eps_end=0.05
     "eval":  dict(n_eval_episodes=5, start_stats=[0.0, 0.0]),
 }
 
@@ -62,7 +62,7 @@ with open(run_dir / "config.json", "w") as f:
 # ----------------------------------------------------------------------------
 def bin_index(h):
     """Same binning as agent.encode (used here only for occupancy counts)."""
-    return np.clip(((h - agent.h_min) / (agent.h_max - agent.h_min) * n_bins).astype(int), 0, n_bins - 1)
+    return np.clip(((h - agent.enc_min) / (agent.enc_max - agent.enc_min) * n_bins).astype(int), 0, n_bins - 1)
 
 
 def moving_avg(x, w=50):
@@ -122,7 +122,7 @@ def plot_learning_curves(w=50):
     fig.savefig(run_dir / "learning_curves.png", dpi=150)
 
 
-def plot_value_maps(refs=((0.4, 1.0), (1.0, 0.4))):
+def plot_value_maps(refs=((-0.4, 0.0), (0.0, -0.4))):
     vms = [agent.value_map(np.array(h)) for h in refs]
     fig, axes = plt.subplots(n_stats, len(refs), figsize=(10, 8), squeeze=False)
     for i in range(n_stats):
@@ -222,11 +222,51 @@ for ep in range(n_episodes):
     h_lo, h_hi = np.full(n_stats, np.inf), np.full(n_stats, -np.inf)
 
     for t in range(env.episode_length):
-        a = agent.select_action(loc, agent.stats, training=False ) #test with trainning = False
+        state = agent.encode(loc, agent.stats)
+        """
+        q1 = agent.Q[0, state]
+        q2 = agent.Q[1, state]
+        q_total = q1 + q2
+    
+        bins = np.clip(
+            ((agent.stats - agent.enc_min) /
+            (agent.enc_max - agent.enc_min) * agent.n_bins).astype(int),
+            0,
+            agent.n_bins - 1
+            )
+        
+        print(
+            f"t={t:3d} | "
+            f"h={agent.stats.round(2)} | "
+            f"bins={bins} | "
+            f"Q1={q1.round(3)} | "
+            f"Q2={q2.round(3)} | "
+            f"total={q_total.round(3)}"
+            )
+            """
+        if ep == 0 and t % 20 == 0:
+
+            state = agent.encode(loc, agent.stats)
+
+            q1 = agent.Q[0, state]
+            q2 = agent.Q[1, state]
+
+            q_total = q1 + q2
+
+            print(
+                f"t={t:4d} | "
+                f"loc={loc} | "
+                f"h={agent.stats.round(2)} | "
+                f"Q1={q1.round(3)} | "
+                f"Q2={q2.round(3)} | "
+                f"total={q_total.round(3)} | "
+                f"action={np.argmax(q_total)}"
+            )
+        a = agent.select_action(loc, agent.stats, training= True ) #test with trainning = False
         loc_next, on_resource, done = env.step(a)
         h_prev, rewards, dead, dead_per_stat = agent.organism_step(on_resource)
         deltas = agent.update_value_map(location=loc, stats_old=h_prev, stats_new=agent.stats,
-                                        action=a, rewards=rewards, location_new=loc_next, done=dead)
+                                        action=a, rewards=rewards, location_new=loc_next, done=dead or done)
 
         dev_sum += np.abs(agent.set_point - agent.stats)        # includes the fatal step
         td_sum += np.abs(deltas)

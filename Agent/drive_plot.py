@@ -19,9 +19,11 @@ STEP_PUNISH = (1.5, 2.3)     # (h_t, h_{t+1}): moves away from h*
 
 # ---- colours ----
 BG = "#F8F6F2"      # background
-PLOT = "#7D3928"    # line, axes, text, arrows
-STAR = "#6B7F3A"    # marking of h* on the x axis
+#PLOT = "#7D3928"    # line, axes, text, arrows
+#STAR = "#6B7F3A"    # marking of h* on the x axis
 
+PLOT = "#6B7F3A"    # line, axes, text, arrows
+STAR = "#7D3928"    # marking of h* on the x axis
 
 def drive(h, h_star=H_STAR, n=N_EXP, m=M_ROOT):
     """D(h) = (|h* - h|^n)^(1/m)"""
@@ -101,4 +103,61 @@ ax.plot(0, 1, "^", color=PLOT, ms=11, transform=ax.transAxes, clip_on=False, zor
 fig.tight_layout()
 fig.savefig("drive_plot.png", dpi=250, facecolor=BG, bbox_inches="tight")
 fig.savefig("drive_plot.pdf", facecolor=BG, bbox_inches="tight")  # vector version for LaTeX
+plt.show()
+
+
+
+# ---- reward plot ----
+
+h = np.linspace(H_MIN, H_MAX, 500)
+
+# Example transition sizes
+REPLENISH = 0.4
+DEPLETION = 0.02
+
+# Calculate rewards for each starting internal state
+r_replenish = drive(h) - drive(h + REPLENISH)
+r_depletion = drive(h) - drive(h - DEPLETION)
+
+fig, ax = plt.subplots(figsize=(8, 4.8), facecolor=BG)
+ax.set_facecolor(BG)
+
+# Reward curves
+ax.plot(h, r_replenish, color=PLOT, lw=3,
+        label="Replenishment")
+
+ax.plot(h, r_depletion, color=STAR, lw=3,
+        label="Depletion")
+
+# Zero reward line
+ax.axhline(0, color="grey", lw=1.2, ls="--")
+
+# Set point
+ax.axvline(H_STAR, color="grey", lw=1.2, ls=":")
+
+ax.text(H_STAR + 0.05, ax.get_ylim()[0] if False else 0.05,
+        r"$h^*$", color=STAR, fontsize=13)
+
+ax.set_xlabel("Internal state before transition  $h_t$",
+              color=PLOT, fontsize=13)
+
+ax.set_ylabel("Reward  $r_t$", color=PLOT, fontsize=13)
+
+ax.set_title("Reward as a function of internal state",
+             color=PLOT, fontsize=15, pad=18)
+
+ax.set_xlim(H_MIN, H_MAX)
+ax.legend(frameon=False)
+
+for side in ("top", "right"):
+    ax.spines[side].set_visible(False)
+
+for side in ("left", "bottom"):
+    ax.spines[side].set_color(PLOT)
+
+ax.tick_params(colors=PLOT)
+ax.grid(axis="y", alpha=0.2)
+
+fig.tight_layout()
+fig.savefig("reward_plot.png", dpi=250, facecolor=BG, bbox_inches="tight")
 plt.show()
