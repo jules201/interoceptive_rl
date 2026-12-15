@@ -1,0 +1,57 @@
+t=   0 | loc=[2 2] | h=[0.01 0.36] | Q1=[0. 0. 0. 0. 0.] | Q2=[0. 0. 0. 0. 0.] | total=[0. 0. 0. 0. 0.] | action=0
+t=  20 | loc=[4 4] | h=[-0.39  0.76] | Q1=[0. 0. 0. 0. 0.] | Q2=[0. 0. 0. 0. 0.] | total=[0. 0. 0. 0. 0.] | action=0
+t=  40 | loc=[4 3] | h=[-0.79  3.56] | Q1=[ 0.    -0.003  0.     0.     0.   ] | Q2=[0.    0.014 0.    0.    0.   ] | total=[0.    0.011 0.    0.    0.   ] | action=1
+t=  60 | loc=[3 4] | h=[-1.19  4.36] | Q1=[ 0.     0.     0.    -0.008 -0.013] | Q2=[0.    0.    0.    0.036 0.058] | total=[0.    0.    0.    0.027 0.045] | action=4
+t=  80 | loc=[4 2] | h=[-1.59  3.96] | Q1=[0. 0. 0. 0. 0.] | Q2=[0. 0. 0. 0. 0.] | total=[0. 0. 0. 0. 0.] | action=0
+t= 100 | loc=[2 2] | h=[-1.99  3.56] | Q1=[-0.026  0.     0.     0.     0.   ] | Q2=[0.059 0.    0.    0.    0.   ] | total=[0.033 0.    0.    0.    0.   ] | action=0
+t= 120 | loc=[1 0] | h=[-2.39  3.16] | Q1=[0. 0. 0. 0. 0.] | Q2=[0. 0. 0. 0. 0.] | total=[0. 0. 0. 0. 0.] | action=0
+t= 140 | loc=[1 0] | h=[0.01 2.76] | Q1=[0. 0. 0. 0. 0.] | Q2=[0.    0.023 0.    0.    0.   ] | total=[0.    0.023 0.    0.    0.   ] | action=1
+t= 160 | loc=[3 1] | h=[-0.39  2.36] | Q1=[ 0.     0.     0.     0.    -0.006] | Q2=[0.    0.    0.    0.    0.048] | total=[0.    0.    0.    0.    0.042] | action=4
+t= 180 | loc=[0 3] | h=[-0.79  1.96] | Q1=[-0.003  0.     0.     0.     0.   ] | Q2=[0.008 0.    0.    0.    0.   ] | total=[0.005 0.    0.    0.    0.   ] | action=0
+t= 200 | loc=[1 2] | h=[-1.19  1.56] | Q1=[ 0.     0.    -0.004 -0.004 -0.012] | Q2=[0.    0.    0.007 0.007 0.02 ] | total=[0.    0.    0.003 0.003 0.007] | action=4
+t= 220 | loc=[0 3] | h=[-1.59  1.16] | Q1=[0. 0. 0. 0. 0.] | Q2=[0. 0. 0. 0. 0.] | total=[0. 0. 0. 0. 0.] | action=0
+t= 240 | loc=[3 2] | h=[-1.99  0.76] | Q1=[ 0.    -0.008  0.     0.    -0.008] | Q2=[0.    0.003 0.    0.    0.003] | total=[ 0.    -0.005  0.     0.    -0.005] | action=0
+t= 260 | loc=[2 1] | h=[-2.39  0.36] | Q1=[0. 0. 0. 0. 0.] | Q2=[0. 0. 0. 0. 0.] | total=[0. 0. 0. 0. 0.] | action=0
+t= 280 | loc=[4 1] | h=[-2.79 -0.04] | Q1=[0. 0. 0. 0. 0.] | Q2=[0. 0. 0. 0. 0.] | total=[0. 0. 0. 0. 0.] | action=0
+t= 300 | loc=[1 3] | h=[-3.19 -0.44] | Q1=[0. 0. 0. 0. 0.] | Q2=[0. 0. 0. 0. 0.] | total=[0. 0. 0. 0. 0.] | action=0
+t= 320 | loc=[3 1] | h=[-3.59 -0.84] | Q1=[0. 0. 0. 0. 0.] | Q2=[0. 0. 0. 0. 0.] | total=[0. 0. 0. 0. 0.] | action=0
+t= 340 | loc=[4 0] | h=[-3.99 -1.24] | Q1=[-0.015 -0.016 -0.029 -0.016  0.   ] | Q2=[-0.004 -0.005 -0.008 -0.005  0.   ] | total=[-0.019 -0.021 -0.038 -0.021  0.   ] | action=4
+t= 360 | loc=[4 3] | h=[-4.39 -1.64] | Q1=[0. 0. 0. 0. 0.] | Q2=[0. 0. 0. 0. 0.] | total=[0. 0. 0. 0. 0.] | action=0
+t= 380 | loc=[4 1] | h=[-4.79 -2.04] | Q1=[ 0.    -0.019  0.     0.     0.   ] | Q2=[ 0.    -0.008  0.     0.     0.   ] | total=[ 0.    -0.027  0.     0.     0.   ] | action=0
+Q overall: min -11.005759717415959 max 21.983995725440703 mean 0.1384480004574057 std 0.8974347104168855
+
+sub_agent_1: {'min': -7.7571, 'max': 21.984, 'mean': 0.0375, 'std': 0.4345, 'exactly_zero': 0.6847, 'abs_lt_0p01': 0.7971, 'gt_0p01': 0.0813, 'lt_minus_0p01': 0.1216}
+
+sub_agent_2: {'min': -11.0058, 'max': 9.5417, 'mean': 0.2394, 'std': 1.1839, 'exactly_zero': 0.6847, 'abs_lt_0p01': 0.7843, 'gt_0p01': 0.1602, 'lt_minus_0p01': 0.0555}
+
+[first 200 episodes]
+  mean steps survived:    1403.76
+  fraction ending in death: 0.78
+  mean deviation per stat: [1.30594964 1.57184092]
+  mean |TD error| per stat: [0.10933193 0.12220545]
+  min / max stat reached:  [-5.01945401 -5.01847273] [5.3534313  5.36676511]
+  fraction in lowest bin:  [0.00439178 0.0012324 ]
+  fraction in highest bin: [9.61702855e-05 4.91537015e-04]
+  stat 1: deaths below h_min 0.526, above h_max 0.071 (fractions of deaths); on a resource in the fatal step: 0.118
+  stat 2: deaths below h_min 0.154, above h_max 0.256 (fractions of deaths); on a resource in the fatal step: 0.625
+
+[last 200 episodes]
+  mean steps survived:    2907.48
+  fraction ending in death: 0.05
+  mean deviation per stat: [0.8240432 2.0397449]
+  mean |TD error| per stat: [0.06489097 0.07099931]
+  min / max stat reached:  [-5.01683031 -1.23987051] [0.88327772 4.73455274]
+  fraction in lowest bin:  [0.00065349 0.        ]
+  fraction in highest bin: [0. 0.]
+  stat 1: deaths below h_min 1.000, above h_max 0.000 (fractions of deaths); on a resource in the fatal step: 0.000
+  stat 2: deaths below h_min 0.000, above h_max 0.000 (fractions of deaths); on a resource in the fatal step: nan
+
+Sub-agent 1
+  resource 1 at [0 0]: Q = [-0.046  0.665  0.009  0.23  -0.027], state value = 0.665
+  resource 2 at [4 4]: Q = [0.087 0.007 0.006 0.007 0.018], state value = 0.087
+
+Sub-agent 2
+  resource 1 at [0 0]: Q = [1.343 7.062 2.041 2.808 1.826], state value = 7.062
+  resource 2 at [4 4]: Q = [2.149 0.041 0.019 0.025 0.413], state value = 2.149
+
+Greedy evaluation: {'steps_survived': [3000, 3000, 3000, 3000, 3000], 'died': [False, False, False, False, False], 'deviation_per_stat': [[0.6884000000000183, 1.8136666666666315], [0.6884000000000183, 1.8136666666666315], [0.6884000000000183, 1.8136666666666315], [0.6884000000000183, 1.8136666666666315], [0.6884000000000183, 1.8136666666666315]]}

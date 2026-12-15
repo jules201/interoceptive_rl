@@ -87,19 +87,16 @@ class Agent:
         best= np.flatnonzero(q_total ==q_total.max())
         
         #the next 3 lines make the agent take action instead of waiting if there are multiple best actions and one of them is waiting (action 4)
-        if len(best) > 1 and 4 in best:
-            best = best[best != 4]
+        #if len(best) > 1 and 4 in best:
+         #   best = best[best != 4]
 
         return int(self.rng.choice(best))
         
-        return int(self.rng.choice(best))
 
-    #TODO mach ich hier alle stats rein oder nur dass für das module/den einen agent? oder list an stats? aber dann brauch ich ja pro 
-    # das is ja quatsch so ich will für den gesamten agent die stats updaten; aber dann pro sub module einen unterschiedlichen drive/reward berechnen
-    #also new interna stats:; dann for i in sub agents(n_stats); compute drive and reward
+
     def organism_step(self, on_resource):
         """
-        is called after the agent was moved in the environment to update the internal stats and compute reward
+        is called after the environments step function, to update the internal stats and compute reward
         on_resource boolean for collecting or not collecting reward for that resource || on_resource[i] for stat i 
 
         all stats are decreased each time step 
@@ -124,11 +121,11 @@ class Agent:
 
 
         rewards = drive_prev - drive_curr
-
+        """
         for i in range(self.n_stats):
             if self.storable[i] and h_new[i] > self.set_point and on_resource[i]    :
                 rewards[i] = self.storable_reward  # Give a positive reward for being above the set point for storable stats
-
+        """
         # If a stat is storable and the new value is above the set point, give a positive reward for that module. This encourages the agent to collect resources even if it is above the set point
         """
         for i in range(self.n_stats):
@@ -140,7 +137,10 @@ class Agent:
             else:
                 rewards[i] = 0  
         """
-                
+        for i in range(self.n_stats):
+            if self.storable[i] and h_new[i] > self.set_point:
+                rewards[i] += self.storable_reward 
+                          
                 # Give a small positive reward for being above the set point for storable stats
                 # rewards[i] = abs(rewards[i])   # Give a small positive reward for being above the set point for storable stats
                 # if on_resource[i]:  # Only give a bonus if the drive is reduced

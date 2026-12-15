@@ -1,0 +1,49 @@
+t=   0 | loc=[2 2] | h=[-0.33 -0.21] | Q1=[0. 0. 0. 0. 0.] | Q2=[0. 0. 0. 0. 0.] | total=[0. 0. 0. 0. 0.] | action=0
+t=  20 | loc=[1 2] | h=[-0.33 -0.61] | Q1=[0. 0. 0. 0. 0.] | Q2=[0. 0. 0. 0. 0.] | total=[0. 0. 0. 0. 0.] | action=0
+t=  40 | loc=[0 2] | h=[ 1.27 -1.01] | Q1=[0. 0. 0. 0. 0.] | Q2=[0. 0. 0. 0. 0.] | total=[0. 0. 0. 0. 0.] | action=0
+t=  60 | loc=[2 2] | h=[ 0.87 -1.41] | Q1=[0. 0. 0. 0. 0.] | Q2=[0. 0. 0. 0. 0.] | total=[0. 0. 0. 0. 0.] | action=0
+t=  80 | loc=[3 0] | h=[ 0.47 -1.81] | Q1=[0. 0. 0. 0. 0.] | Q2=[0. 0. 0. 0. 0.] | total=[0. 0. 0. 0. 0.] | action=0
+t= 100 | loc=[1 1] | h=[ 0.07 -2.21] | Q1=[0. 0. 0. 0. 0.] | Q2=[0. 0. 0. 0. 0.] | total=[0. 0. 0. 0. 0.] | action=0
+t= 120 | loc=[1 0] | h=[ 0.07 -2.61] | Q1=[0. 0. 0. 0. 0.] | Q2=[0. 0. 0. 0. 0.] | total=[0. 0. 0. 0. 0.] | action=0
+t= 140 | loc=[0 1] | h=[ 1.67 -3.01] | Q1=[0. 0. 0. 0. 0.] | Q2=[0. 0. 0. 0. 0.] | total=[0. 0. 0. 0. 0.] | action=0
+t= 160 | loc=[0 1] | h=[ 3.27 -3.41] | Q1=[0. 0. 0. 0. 0.] | Q2=[0. 0. 0. 0. 0.] | total=[0. 0. 0. 0. 0.] | action=0
+t= 180 | loc=[1 0] | h=[ 2.87 -3.81] | Q1=[0.    0.    0.012 0.    0.   ] | Q2=[ 0.     0.    -0.015  0.     0.   ] | total=[ 0.     0.    -0.004  0.     0.   ] | action=0
+t= 200 | loc=[2 2] | h=[ 2.47 -4.21] | Q1=[0. 0. 0. 0. 0.] | Q2=[0. 0. 0. 0. 0.] | total=[0. 0. 0. 0. 0.] | action=0
+t= 220 | loc=[0 3] | h=[ 2.87 -4.61] | Q1=[0.012 0.012 0.    0.012 0.   ] | Q2=[-0.018 -0.018  0.    -0.018  0.   ] | total=[-0.006 -0.006  0.    -0.007  0.   ] | action=2
+Q overall: min -17.572078291578357 max 23.00235806812326 mean 0.10053371298268148 std 0.8773174919129025
+
+sub_agent_1: {'min': -17.5721, 'max': 10.4256, 'mean': 0.1644, 'std': 0.9947, 'exactly_zero': 0.7115, 'abs_lt_0p01': 0.8118, 'gt_0p01': 0.1319, 'lt_minus_0p01': 0.0563}
+
+sub_agent_2: {'min': -12.2215, 'max': 23.0024, 'mean': 0.0367, 'std': 0.7361, 'exactly_zero': 0.7115, 'abs_lt_0p01': 0.8351, 'gt_0p01': 0.0496, 'lt_minus_0p01': 0.1153}
+
+[first 200 episodes]
+  mean steps survived:    926.28
+  fraction ending in death: 0.945
+  mean deviation per stat: [1.70842632 1.60857024]
+  mean |TD error| per stat: [0.12120313 0.11807101]
+  min / max stat reached:  [-5.01884202 -5.01990122] [5.32249895 5.32106865]
+  fraction in lowest bin:  [0.00214838 0.00931144]
+  fraction in highest bin: [0.00066934 0.00022132]
+  stat 1: deaths below h_min 0.153, above h_max 0.169 (fractions of deaths); on a resource in the fatal step: 0.525
+  stat 2: deaths below h_min 0.608, above h_max 0.069 (fractions of deaths); on a resource in the fatal step: 0.102
+
+[last 200 episodes]
+  mean steps survived:    1895.42
+  fraction ending in death: 0.605
+  mean deviation per stat: [2.21884296 2.28428279]
+  mean |TD error| per stat: [0.15518814 0.26586112]
+  min / max stat reached:  [-0.86356262 -5.01934043] [4.87246769 1.03379963]
+  fraction in lowest bin:  [0.         0.02416879]
+  fraction in highest bin: [6.85863819e-05 0.00000000e+00]
+  stat 1: deaths below h_min 0.000, above h_max 0.000 (fractions of deaths); on a resource in the fatal step: nan
+  stat 2: deaths below h_min 1.000, above h_max 0.000 (fractions of deaths); on a resource in the fatal step: 0.000
+
+Sub-agent 1
+  resource 1 at [0 0]: Q = [0. 0. 0. 0. 0.], state value = 0.000
+  resource 2 at [4 4]: Q = [0.001 0.    0.007 0.    0.   ], state value = 0.007
+
+Sub-agent 2
+  resource 1 at [0 0]: Q = [0. 0. 0. 0. 0.], state value = 0.000
+  resource 2 at [4 4]: Q = [0.004 0.    0.022 0.    0.   ], state value = 0.022
+
+Greedy evaluation: {'steps_survived': [3000, 3000, 3000, 3000, 3000], 'died': [False, False, False, False, False], 'deviation_per_stat': [[2.2428799999999653, 2.1974666666665934], [2.2428799999999653, 2.1974666666665934], [2.2428799999999653, 2.1974666666665934], [2.2428799999999653, 2.1974666666665934], [2.2428799999999653, 2.1974666666665934]]}

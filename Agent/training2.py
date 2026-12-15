@@ -7,6 +7,7 @@ import json
 import subprocess
 from datetime import datetime
 from pathlib import Path
+import argparse
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -21,16 +22,32 @@ MAKE_GIF = True   # rollout.gif is slow; turn off for quick runs
 config = {
     "env":   dict(grid_size=5, n_stats=2, seed=0, episode_length=3000, spawn="middle"), #episode_length =3000
     "agent": dict(grid_size=5, n_stats=2, seed=0, lr=0.1, gamma=0.99,
-                  n_bins=40, h_min=-5, h_max=5, enc_min=-5, enc_max=5, n=4, m=2, #hmin und max ändern; weiter weg
+                  n_bins=40, h_min=-5, h_max=5, enc_min=-5, enc_max=5, n=4, m=2, 
                   stat_decrease_per_step=np.array([0.02, 0.02]),
                   stat_replenish_per_resource=np.array([0.4, 0.4]),
                   set_point=0.0,
-                  epsilon=0.9,            # overwritten every episode below; has no effect
-                  boundary_penalty=0.01,  # unused in agent.py at the moment
+                  epsilon=0.9,            
+                 # boundary_penalty=0.01,  # unused in agent.py at the moment
                   storable=[False, True], storable_reward=0.05),
     "train": dict(n_episodes=3000, eps_start=0.3, eps_end=0.05),# n =episodes = 3000, eps_start=1.0, eps_end=0.05
     "eval":  dict(n_eval_episodes=5, start_stats=[0.0, 0.0]),
 }
+parser = argparse.ArgumentParser()
+parser.add_argument("--seed", type=int)
+parser.add_argument("--storable-stat", type=int, choices=[1, 2])
+parser.add_argument("--episodes", type=int)
+parser.add_argument("--out")
+args = parser.parse_args()
+
+if args.seed is not None:
+    config["env"]["seed"] = config["agent"]["seed"] = args.seed
+if args.storable_stat is not None:
+    config["agent"]["storable"] = [args.storable_stat == 1, args.storable_stat == 2]
+if args.episodes is not None:
+    config["train"]["n_episodes"] = args.episodes
+if args.out:                      # started by sweep.py
+    SHOW = MAKE_GIF = False
+
 
 env = GridWorld(**config["env"])
 agent = Agent(env=env, **config["agent"])
@@ -44,8 +61,8 @@ stat_idx = np.arange(n_stats)
 # ----------------------------------------------------------------------------
 # run folder, config, git state
 # ----------------------------------------------------------------------------
-run_dir = Path("runs") / datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-run_dir.mkdir(parents=True)
+run_dir = Path(args.out) if args.out else Path("runs") / datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+run_dir.mkdir(parents=True, exist_ok=True)
 
 def git(*args):
     return subprocess.run(["git", *args], capture_output=True, text=True).stdout.strip()
@@ -128,10 +145,23 @@ def plot_value_maps(refs=((-0.4, 0.0), (0.0, -0.4))):
     for i in range(n_stats):
         for j, (h, v) in enumerate(zip(refs, vms)):
             im = axes[i, j].imshow(v[i])
-            axes[i, j].scatter(env.resource_pos[:, 1], env.resource_pos[:, 0],
-                               marker="X", color="red", s=100, label="resources")
+
+            # Resources
+            axes[i, j].scatter(
+                env.resource_pos[:, 1], env.resource_pos[:, 0],
+                marker="X", color="red", s=100, label="resources"
+            )
+
+            # Agent position
+            axes[i, j].scatter(
+                env.agent_pos[1], env.agent_pos[0],
+                marker="o", facecolors="none", edgecolors="blue",
+                s=180, linewidths=2, label="agent"
+            )
+
             axes[i, j].set_title(f"Sub-agent {i + 1}: stats {list(h)}")
-            fig.colorbar(im, ax=axes[i, j])      # one colorbar per panel: each has its own scale
+            fig.colorbar(im, ax=axes[i, j])
+
     axes[0, 0].legend(fontsize=8)
     fig.savefig(run_dir / "value_maps.png", dpi=150, bbox_inches="tight")
 
