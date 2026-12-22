@@ -253,27 +253,7 @@ for ep in range(n_episodes):
 
     for t in range(env.episode_length):
         state = agent.encode(loc, agent.stats)
-        """
-        q1 = agent.Q[0, state]
-        q2 = agent.Q[1, state]
-        q_total = q1 + q2
-    
-        bins = np.clip(
-            ((agent.stats - agent.enc_min) /
-            (agent.enc_max - agent.enc_min) * agent.n_bins).astype(int),
-            0,
-            agent.n_bins - 1
-            )
-        
-        print(
-            f"t={t:3d} | "
-            f"h={agent.stats.round(2)} | "
-            f"bins={bins} | "
-            f"Q1={q1.round(3)} | "
-            f"Q2={q2.round(3)} | "
-            f"total={q_total.round(3)}"
-            )
-            """
+     
         if ep == 0 and t % 20 == 0:
 
             state = agent.encode(loc, agent.stats)
