@@ -25,7 +25,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from agent import Agent
+from interoceptive_rl.Agent.old_version.agent import Agent
 from env import GridWorld
 
 # ----------------------------------------------------------------------------

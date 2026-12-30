@@ -13,8 +13,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.animation import FuncAnimation, PillowWriter  # needs: pip install pillow
 
-from agent import Agent
-from env import GridWorld
+from interoceptive_rl.Agent.old_version.agent import Agent
+from interoceptive_rl.Agent.env import GridWorld
 
 SHOW = True       # call plt.show() at the very end (set False for sweeps / headless runs)
 MAKE_GIF = True   # rollout.gif is slow; turn off for quick runs

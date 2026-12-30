@@ -1,5 +1,5 @@
 from env import GridWorld
-from agent import Agent
+from interoceptive_rl.Agent.old_version.agent import Agent
 import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path

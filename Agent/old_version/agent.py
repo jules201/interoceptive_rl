@@ -138,7 +138,7 @@ class Agent:
                 rewards[i] = 0  
         """
         for i in range(self.n_stats):
-            if self.storable[i] and h_new[i] > self.set_point:
+            if self.storable[i] and h_new[i] > self.set_point and on_resource[i]:
                 rewards[i] += self.storable_reward 
                           
                 # Give a small positive reward for being above the set point for storable stats
